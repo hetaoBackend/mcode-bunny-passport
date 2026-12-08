@@ -1,0 +1,18 @@
+[project]
+name = "mcode-buddy-bridge"
+version = "0.1.0"
+description = "MiniMax Code (MCode) BLE NUS companion bridge and Hooks forwarder for FoloToy AI Passport"
+requires-python = ">=3.10"
+dependencies = [
+    "bleak>=0.22.0",
+]
+
+[project.scripts]
+mcode-buddy-bridge = "mcode_buddy_bridge.bridge:main"
+mcode-buddy-hook = "mcode_buddy_bridge.hook_forwarder:main"
+
+[tool.setuptools.package-data]
+mcode_buddy_bridge = ["*.mjs"]
+
+[tool.uv]
+package = true

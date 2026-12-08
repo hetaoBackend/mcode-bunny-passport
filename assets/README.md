@@ -12,6 +12,12 @@ Keep each asset in the matching subdirectory and document its destination, namin
 
 Store reusable font files and generated font sources in `fonts/`.
 
+| File | Format and coverage | Source, license, and build integration |
+| --- | --- | --- |
+| [`fonts/mcode_font_14.c`](fonts/mcode_font_14.c) | LVGL 9 `fmt_txt` uncompressed 2 bpp, 14 px, 9,130 glyphs (~454.1 KiB Flash `.rodata`, 0 B DRAM): printable ASCII, GB2312 Level-1 + Level-2 (6,763 Hanzi), Big5 Level-1 common characters, and full CJK/fullwidth/unit/pinyin symbols | Rasterized from Noto Sans CJK SC Medium (`notofonts/noto-cjk`, SIL Open Font License 1.1; source OTF kept outside Git) via `python3 tools/gen_mcode_font.py --font /path/to/NotoSansCJKsc-Medium.otf`; linked into `main/CMakeLists.txt` |
+| [`fonts/mcode_font_18.c`](fonts/mcode_font_18.c) | LVGL 9 `fmt_txt` uncompressed 4 bpp, 18 px, 470 glyphs (~60.8 KiB Flash `.rodata`, 0 B DRAM): printable ASCII, application header/timer/modal characters, and UI symbols | Same SIL Open Font License 1.1 source and `tools/gen_mcode_font.py` command with per-pixel readback verification; linked into `main/CMakeLists.txt` |
+| [`fonts/mcode_font_inventory.txt`](fonts/mcode_font_inventory.txt) | Plain-text Unicode inventory for `mcode_font_14` and `mcode_font_18` | Checked by `tests/test_mcode_font_coverage.py` in `./tools/validate.sh --static` against every non-ASCII string literal in `main/` |
+
 - Use descriptive names that include the family, weight, size, and format when relevant.
 - Document the source, license, character range, conversion command, and expected destination.
 - Check Flash and internal-RAM impact before adding a font; the ESP32-C3 has no PSRAM.

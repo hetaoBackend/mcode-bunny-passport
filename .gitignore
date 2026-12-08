@@ -4,6 +4,11 @@ sdkconfig.old
 managed_components/
 .vscode/
 .idea/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
 
 # Generated repository-local links; canonical skill sources live in skills/.
 /.agents/skills/passport-develop

@@ -1,16 +1,16 @@
 idf_component_register(
     SRCS "main.c"
-         "demo_navigation.c"
-         "ui_pixel.c"
-         "ui_pixel_math.c"
-         "demo_display.c"
-         "demo_button.c"
-         "demo_audio.c"
-         "demo_battery.c"
-         "demo_radio.c"
-         "demo_wifi.c"
-         "demo_ble.c"
-         "demo_low_power.c"
+         "mcode_buddy_adpcm.c"
+         "mcode_buddy_line.c"
+         "mcode_buddy_protocol.c"
+         "mcode_buddy_state.c"
+         "mcode_buddy_sprites.c"
+         "mcode_buddy_store.c"
+         "mcode_buddy_sfx.c"
+         "mcode_buddy_ble.c"
+         "mcode_buddy_ui.c"
+         "../assets/fonts/mcode_font_14.c"
+         "../assets/fonts/mcode_font_18.c"
     INCLUDE_DIRS "."
-    REQUIRES bsp bt esp_event esp_hw_support esp_netif esp_timer esp_wifi nvs_flash
+    REQUIRES bsp bt esp_hw_support esp_timer nvs_flash
 )

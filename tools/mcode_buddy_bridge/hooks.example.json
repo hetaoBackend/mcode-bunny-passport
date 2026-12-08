@@ -1,0 +1,113 @@
+{
+  "enabled": true,
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "MCode Buddy: SessionStart",
+            "command": "python3 /ABSOLUTE/PATH/TO/ai-passport/tools/mcode_buddy_bridge/hook_forwarder.py",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "MCode Buddy: UserPromptSubmit",
+            "command": "python3 /ABSOLUTE/PATH/TO/ai-passport/tools/mcode_buddy_bridge/hook_forwarder.py",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "MCode Buddy: PreToolUse",
+            "command": "python3 /ABSOLUTE/PATH/TO/ai-passport/tools/mcode_buddy_bridge/hook_forwarder.py",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "MCode Buddy: PostToolUse",
+            "command": "python3 /ABSOLUTE/PATH/TO/ai-passport/tools/mcode_buddy_bridge/hook_forwarder.py",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "MCode Buddy: Hardware Approval",
+            "command": "python3 /ABSOLUTE/PATH/TO/ai-passport/tools/mcode_buddy_bridge/hook_forwarder.py --decision-timeout 11.5",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "MCode Buddy: PreCompact",
+            "command": "python3 /ABSOLUTE/PATH/TO/ai-passport/tools/mcode_buddy_bridge/hook_forwarder.py",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "MCode Buddy: PostCompact",
+            "command": "python3 /ABSOLUTE/PATH/TO/ai-passport/tools/mcode_buddy_bridge/hook_forwarder.py",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "MCode Buddy: Stop",
+            "command": "python3 /ABSOLUTE/PATH/TO/ai-passport/tools/mcode_buddy_bridge/hook_forwarder.py",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "MCode Buddy: SessionEnd",
+            "command": "python3 /ABSOLUTE/PATH/TO/ai-passport/tools/mcode_buddy_bridge/hook_forwarder.py",
+            "timeout": 2
+          }
+        ]
+      }
+    ]
+  }
+}

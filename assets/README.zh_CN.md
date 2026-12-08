@@ -10,6 +10,12 @@
 
 可复用的字库文件与生成的字库源码放在 `fonts/`。
 
+| 文件 | 格式与覆盖范围 | 来源、许可与集成方式 |
+| --- | --- | --- |
+| [`fonts/mcode_font_14.c`](fonts/mcode_font_14.c) | LVGL 9 `fmt_txt` 未压缩 2 bpp，14 px，9,130 字形（约 454.1 KiB Flash `.rodata`，0 B DRAM）：覆盖可打印 ASCII、GB2312 一级+二级全量 6,763 汉字、Big5 一级常用字及全套中西文标点/全角/单位/拼音符号 | 基于 Noto Sans CJK SC Medium（`notofonts/noto-cjk`，SIL Open Font License 1.1；原始 OTF 不入库）由 `python3 tools/gen_mcode_font.py --font /path/to/NotoSansCJKsc-Medium.otf` 生成并逐像素回读校验，编译进 `main/CMakeLists.txt` |
+| [`fonts/mcode_font_18.c`](fonts/mcode_font_18.c) | LVGL 9 `fmt_txt` 未压缩 4 bpp，18 px，470 字形（约 60.8 KiB Flash `.rodata`，0 B DRAM）：覆盖可打印 ASCII、标题/计时器/审批弹窗字符与界面符号 | 同源 SIL Open Font License 1.1 字体，通过 `tools/gen_mcode_font.py` 生成与逐像素校验，编译进 `main/CMakeLists.txt` |
+| [`fonts/mcode_font_inventory.txt`](fonts/mcode_font_inventory.txt) | `mcode_font_14` 与 `mcode_font_18` 的纯文本码位清单 | 由 `tests/test_mcode_font_coverage.py` 在 `./tools/validate.sh --static` 中静态校验 `main/` 全部非 ASCII 字符串覆盖率 |
+
 - 命名要能反映字族、字重、字级与格式。
 - 记录来源、许可、字符范围、转换命令与目标放置路径。
 - 添加字库前评估 Flash 与内部 RAM 影响；ESP32-C3 无 PSRAM。
